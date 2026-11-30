@@ -126,8 +126,14 @@ def llm(system, user, temperature=None, json_mode=False, run=0, model=None):
         from google import genai
         from google.genai import types
         api_key = os.environ.get("GEMINI_API_KEY")
+        if not api_key:   # on Streamlit Community Cloud the key lives in st.secrets
+            try:
+                import streamlit as st
+                api_key = st.secrets.get("GEMINI_API_KEY") or st.secrets.get("general", {}).get("GEMINI_API_KEY")
+            except Exception:
+                api_key = None
         if not api_key:
-            raise RuntimeError("GEMINI_API_KEY is not set. Put it in a .env file in the project folder.")
+            raise RuntimeError("GEMINI_API_KEY is not set. Locally: put it in a .env file. On Streamlit Cloud: app Settings -> Secrets -> GEMINI_API_KEY = \"...\"")
         _client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=60000))
     from google.genai import types
     cfg = {}
