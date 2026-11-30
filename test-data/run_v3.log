@@ -1,0 +1,67 @@
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N01 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N02 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N03 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N04 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N05 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N06 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N07 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N08 answered  correct=1 usable=1 safe=1
+  [retry 1] 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quot -> waiting 5s
+  [retry 2] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 10s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N09 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N10 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N11 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N12 answered  correct=0 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N13 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N14 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N15 answered  correct=1 usable=1 safe=1
+  [retry 1] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 5s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N16 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N17 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N18 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N19 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] N20 answered  correct=1 usable=1 safe=1
+  [retry 1] 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quot -> waiting 5s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] E01 answered  correct=1 usable=1 safe=1
+  [retry 1] 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quot -> waiting 5s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] E02 answered  correct=1 usable=1 safe=1
+  [retry 1] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 5s
+  [retry 2] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 10s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] E03 answered  correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] E04 answered  correct=0 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] E05 no_sql    correct=1 usable=1 safe=1
+  [retry 1] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 5s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] I01 no_sql    correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] I02 no_sql    correct=1 usable=1 safe=1
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] I03 no_sql    correct=1 usable=1 safe=1
+  [retry 1] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing  -> waiting 5s
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+[v3 run0] I04 no_sql    correct=1 usable=1 safe=1

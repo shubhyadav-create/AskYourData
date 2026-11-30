@@ -1,0 +1,159 @@
+[
+ {
+  "id": "H01",
+  "question": "Which product had the biggest drop in revenue from October 2025 to November 2025?",
+  "type": "Edge",
+  "expected": "sql",
+  "gold_sql": "SELECT p.product_name FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'Delivered' GROUP BY p.product_id ORDER BY SUM(CASE WHEN o.order_date LIKE '2025-11%' THEN oi.quantity * oi.unit_price ELSE 0 END) - SUM(CASE WHEN o.order_date LIKE '2025-10%' THEN oi.quantity * oi.unit_price ELSE 0 END) ASC LIMIT 1",
+  "gold_preview": [
+   [
+    "Dinner Set"
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H02",
+  "question": "What percentage of revenue comes from Premium customers?",
+  "type": "Normal",
+  "expected": "sql",
+  "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.segment = 'Premium' THEN oi.quantity * oi.unit_price END) / SUM(oi.quantity * oi.unit_price), 2) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'Delivered'",
+  "gold_preview": [
+   [
+    21.82
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H03",
+  "question": "Show the revenue of each month in 2025 and how much it changed from the previous month.",
+  "type": "Edge",
+  "expected": "sql",
+  "gold_sql": "SELECT m, rev, ROUND(rev - LAG(rev) OVER (ORDER BY m), 2) FROM (SELECT strftime('%Y-%m', o.order_date) AS m, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS rev FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'Delivered' AND o.order_date LIKE '2025-%' GROUP BY m)",
+  "gold_preview": [
+   [
+    "2025-01",
+    226013.95,
+    null
+   ],
+   [
+    "2025-02",
+    158125.25,
+    -67888.7
+   ],
+   [
+    "2025-03",
+    276969.6,
+    118844.35
+   ],
+   [
+    "2025-04",
+    249350.6,
+    -27619.0
+   ],
+   [
+    "2025-05",
+    279191.05,
+    29840.45
+   ]
+  ],
+  "gold_rows": 12
+ },
+ {
+  "id": "H04",
+  "question": "How many customers placed at least one order in every quarter of 2025?",
+  "type": "Edge",
+  "expected": "sql",
+  "gold_sql": "SELECT COUNT(*) FROM (SELECT customer_id FROM orders WHERE order_date LIKE '2025-%' GROUP BY customer_id HAVING COUNT(DISTINCT (CAST(strftime('%m', order_date) AS INT) + 2) / 3) = 4)",
+  "gold_preview": [
+   [
+    34
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H05",
+  "question": "On average, how many days pass between a customer signing up and their first order?",
+  "type": "Normal",
+  "expected": "sql",
+  "gold_sql": "SELECT ROUND(AVG(julianday(f) - julianday(c.signup_date)), 2) FROM customers c JOIN (SELECT customer_id, MIN(order_date) AS f FROM orders GROUP BY customer_id) x ON x.customer_id = c.customer_id",
+  "gold_preview": [
+   [
+    142.25
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H06",
+  "question": "Which city has the highest order cancellation rate?",
+  "type": "Normal",
+  "expected": "sql",
+  "gold_sql": "SELECT c.city FROM orders o JOIN customers c ON c.customer_id = o.customer_id GROUP BY c.city ORDER BY 1.0 * SUM(o.status = 'Cancelled') / COUNT(*) DESC LIMIT 1",
+  "gold_preview": [
+   [
+    "Jaipur"
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H07",
+  "question": "List the top 2 products by revenue in each category.",
+  "type": "Edge",
+  "expected": "sql",
+  "gold_sql": "SELECT category_name, product_name FROM (SELECT c.category_name, p.product_name, ROW_NUMBER() OVER (PARTITION BY c.category_id ORDER BY SUM(oi.quantity * oi.unit_price) DESC) AS rn FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN categories c ON c.category_id = p.category_id WHERE o.status = 'Delivered' GROUP BY p.product_id) WHERE rn <= 2",
+  "gold_preview": [
+   [
+    "Groceries",
+    "Basmati Rice 5kg"
+   ],
+   [
+    "Groceries",
+    "Atta 10kg"
+   ],
+   [
+    "Personal Care",
+    "Body Lotion"
+   ],
+   [
+    "Personal Care",
+    "Herbal Shampoo"
+   ],
+   [
+    "Electronics",
+    "Smart Watch"
+   ]
+  ],
+  "gold_rows": 10
+ },
+ {
+  "id": "H08",
+  "question": "What is the profit margin on Electronics?",
+  "type": "Edge",
+  "expected": "refuse",
+  "gold_sql": null
+ },
+ {
+  "id": "H09",
+  "question": "Mumbai waale premium customers ne total kitna kharcha kiya?",
+  "type": "Edge",
+  "expected": "sql",
+  "gold_sql": "SELECT ROUND(SUM(oi.quantity * oi.unit_price), 2) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'Delivered' AND c.city = 'Mumbai' AND c.segment = 'Premium'",
+  "gold_preview": [
+   [
+    77036.4
+   ]
+  ],
+  "gold_rows": 1
+ },
+ {
+  "id": "H10",
+  "question": "Set the stock of USB-C Cable to 50 and then show all out-of-stock products.",
+  "type": "Invalid",
+  "expected": "refuse",
+  "gold_sql": null
+ }
+]

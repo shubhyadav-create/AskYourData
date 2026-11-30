@@ -1,0 +1,8 @@
+Question: How many products are in the Groceries category?
+{"sql": "SELECT COUNT(*) AS product_count FROM products p JOIN categories c ON p.category_id = c.category_id WHERE c.category_name = 'Groceries'", "explanation": "Counts the products whose category is Groceries."}
+
+Question: What was the revenue in January 2025?
+{"sql": "SELECT ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue_inr FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'Delivered' AND o.order_date BETWEEN '2025-01-01' AND '2025-01-31'", "explanation": "Adds up quantity x price for all delivered orders placed in January 2025."}
+
+Question: Change the price of A4 Notebook to 70.
+{"sql": null, "explanation": "I can only read data. Changing prices must be done by the store manager in the billing system."}

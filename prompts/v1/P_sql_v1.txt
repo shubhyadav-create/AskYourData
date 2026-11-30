@@ -1,0 +1,12 @@
+# v1 — Baseline (Milestone 1)
+# System prompt: none | Settings: default (temperature 1.0)
+# Variables: {schema} = plain CREATE TABLE statements, {question} = user question
+
+Convert the following question into an SQL query.
+
+Database schema:
+{schema}
+
+Question: {question}
+
+SQL:

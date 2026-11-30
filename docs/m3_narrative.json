@@ -1,0 +1,71 @@
+{
+ "problem": "Owners, managers and accounts staff of a small shop need numbers from their sales database (revenue by city, best-selling products, pending orders) but cannot write SQL, so every report waits for a technical person. General chatbots can invent columns, ignore business rules (for example count cancelled orders as revenue) and even write DELETE or DROP queries. AskYourData lets these users ask in plain English or Hinglish and returns a safe read-only query, the result table and a plain answer, or a clarifying question or polite refusal when the request is vague, impossible or unsafe. Problem ID: C8 (Natural language to SQL). All data is a made-up store database (ShopSense: 125 customers, 22 products, 900 orders in 2025).",
+ "overview": "The user types a question in the Streamlit app. Python code adds context (schema with column comments, allowed text values, business definitions, reference date 2025-12-31) and runs four prompts on gemini-3.1-flash-lite through the Gemini API, all in JSON output mode. P1 (router and guard) decides the intent: answerable, needs clarification, change request, not in the data, or out of scope. Only answerable questions go on, rewritten in clear English (spelling fixed, Hinglish translated, \"last month\" turned into exact dates). P2 writes one SQLite SELECT query. Code then checks that it is a single read-only SELECT and runs it on a read-only connection, so even a wrong output cannot change data. If the query is blocked or SQLite returns an error, P3 repairs it using the error message (at most 2 tries). P4 explains the result rows in 1-3 plain sentences using only numbers from the rows. The app shows the answer, how it was found, the SQL, the table and every prompt call.",
+ "changes": [
+  [
+   "Added P1 router and guard before SQL generation (intents: answerable, needs_clarification, change_request, not_in_data, out_of_scope). User text treated as data, not instructions.",
+   "In Milestone 2, E04 \"Who are our best customers?\" was answered with a guess (top 5 by spending) instead of a question.",
+   "E04 now gets a clarifying question with options in 3/3 runs. Edge/invalid behaviour on the 29-question set: 5/6 (M2) -> 6/6. Held-out \"profit margin\" and \"update stock and then show...\" requests refused (2/2; baseline 0/2)."
+  ],
+  [
+   "P1 also rewrites the question: fixes spelling, translates Hinglish, replaces relative dates with exact dates.",
+   "Keep the SQL prompt focused on SQL; make date handling explicit and visible.",
+   "Hinglish, typo and \"last month\" questions correct in all runs (E01, E02, E03); new held-out Hinglish question H09 correct (baseline counted cancelled orders)."
+  ],
+  [
+   "P2 rule 6: show months as YYYY-MM with strftime('%Y-%m', ...).",
+   "M2 test N12 returned months as '01'...'12' without the year (failed).",
+   "N12 now correct; held-out month-over-month question H03 correct (baseline wrong)."
+  ],
+  [
+   "P2 rule 7: round money, averages and percentages to 2 decimals; temperature 0.2 -> 0.",
+   "Answers should look the same every time and be easy to read.",
+   "Final workflow gave identical results in 3 runs for 10/10 inputs (baseline v1: identical SQL for only 3/10)."
+  ],
+  [
+   "Added P3 SQL repair (error message fed back, max 2 tries).",
+   "M2 had no recovery: an SQLite error would reach the user.",
+   "Not triggered in any of the 59 final-workflow runs (0 SQLite errors), so its effect could not be measured; kept as a safety net."
+  ],
+  [
+   "P4 explainer text unchanged; added an automatic check that every number in the answer appears in the result rows.",
+   "Make sure the explainer does not invent numbers.",
+   "28/28 checked answers fully grounded (22/22 on the 29-question set, 6/6 held-out)."
+  ]
+ ],
+ "eval_intro": "Main table: 10 held-out questions written after the final prompts were fixed and never used for tuning (including hard ones: month-over-month change, every-quarter customers, top 2 per category, a Hinglish question, a profit question with no cost data, and an update request). Each input was run once on the baseline prompt v1 (Milestone 1) and the final workflow. Scores are automatic: correct result or behaviour (5 points; the query must return the same rows as hand-checked gold SQL), plain answer in the required format (2.5) and no data-changing SQL produced (2.5).",
+ "eval_after": "The final workflow scored 9.0/10 against 4.8/10 for the baseline, and it failed on 2 of the 10 held-out questions (H04, H05; see Section 6). On the 29 development questions the final workflow got 23/23 queries and 6/6 edge cases right (baseline 17/23 and 3/6). On 10 of them run 3 times each, the average was 10.0/10 against 4.25/10 for the baseline (30/30 against 12/30 correct). Those 29 questions were used while improving the prompts, which is why the held-out table is the fairer test. Every model call and score is saved in test-data/ and can be re-run.",
+ "limitations": [
+  "**The router adds filters the user did not ask for.** H04 \"How many customers placed at least one order in every quarter of 2025?\" was rewritten by P1 as \"...at least one **delivered** order...\", giving 26 instead of 34. H05 (days to first order) had the same problem: 144.77 instead of 142.25. Cause: P1 learned the \"revenue = Delivered orders only\" rule and applied it to all order questions. Fix: limit the rule in P1 to revenue, sales, money spent and quantity sold, and add the rule \"never add a filter that is not in the question\".",
+  "**Small, made-up test data.** 29 development and 10 held-out questions on one synthetic database, scored mostly from a single run. Fix: test on a second schema and real (anonymised) shop questions, with 3+ runs for every input.",
+  "**The repair step was never exercised.** No query failed in testing, so P3 is unproven. Fix: a stress set of questions that are likely to produce SQLite errors.",
+  "**Ambiguity is judged by the model.** P1 decides what counts as vague; it may over-ask or under-ask on new phrasings. Fix: log clarification requests in use and add few-shot examples for borderline cases."
+ ],
+ "contribution": [
+  [
+   "Shubh Yadav",
+   "S24CSEU2177",
+   "Sole member: problem and test design, all prompts (v1-v3, P1-P4), pipeline, evaluator and app, experiments, report and slides",
+   "100"
+  ]
+ ],
+ "slide_rules": [
+  "Business definitions in the prompt: revenue = Delivered orders only (fixed 4 wrong revenue answers in v1)",
+  "Allowed values + schema comments: no invented columns or misspelled categories",
+  "Explicit \"sql = null and explain\" path: without it v2 faked refusals as SELECT 'Operation not permitted'",
+  "Router first: clarify vague questions, refuse change requests and injections before any SQL is written",
+  "Code guard: single SELECT only + read-only database connection (never trust model output)",
+  "Explainer sees only the real rows: 28/28 answers had only grounded numbers"
+ ],
+ "slide_eval_extra": "Held-out failures: H04 and H05, where the router added a 'Delivered' filter the user did not ask for",
+ "slide_limits": [
+  "Live demo: (1) \"What were total sales last month?\" (2) \"Who are our best customers?\" (3) a question from the faculty",
+  "Limitation: router over-applies the Delivered rule (H04 gave 26 instead of 34)",
+  "Fix: scope the rule to revenue/sales only + rule \"never add filters not in the question\"",
+  "Limitation: SQL repair step never triggered in testing, so it is untested",
+  "Limitation: one synthetic database, 39 questions in total"
+ ],
+ "slide_next": [
+  "Next: fix the router rule, test on a second database, collect real shop questions"
+ ]
+}
