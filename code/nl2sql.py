@@ -133,7 +133,12 @@ def llm(system, user, temperature=None, json_mode=False, run=0, model=None):
             except Exception:
                 api_key = None
         if not api_key:
-            raise RuntimeError("GEMINI_API_KEY is not set. Locally: put it in a .env file. On Streamlit Cloud: app Settings -> Secrets -> GEMINI_API_KEY = \"...\"")
+            try:   # list secret NAMES only (never values) to help fix a wrong name or format
+                import streamlit as st
+                seen = ", ".join(sorted(st.secrets.keys())) or "none"
+            except Exception:
+                seen = "no secrets file"
+            raise RuntimeError(f"Secrets visible to the app: {seen}. GEMINI_API_KEY is not set. Locally: put it in a .env file. On Streamlit Cloud: app Settings -> Secrets -> GEMINI_API_KEY = \"...\"")  # noqa
         _client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=60000))
     from google.genai import types
     cfg = {}
