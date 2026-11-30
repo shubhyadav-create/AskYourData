@@ -34,7 +34,7 @@ hurting in another. That's prompt engineering in a nutshell.
 
 Built with Gemini (gemini-3.1-flash-lite), Python, SQLite and Streamlit. All data in the project is made up.
 
-🔗 Demo: [PROTOTYPE LINK] · Code: [GITHUB LINK] · Video: [YOUTUBE LINK]
+🔗 Demo: https://askyourdata-nl2sql.streamlit.app · Code: https://github.com/shubhyadav-create/AskYourData · Video: [YOUTUBE LINK]
 
 By Shubh Yadav (S24CSEU2177) · Faculty: Dr. Indrajeet Gupta
 

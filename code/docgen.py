@@ -26,8 +26,8 @@ TEAM = {
     ],
 }
 LINKS = {
-    "prototype": "[PROTOTYPE LINK - Streamlit Cloud app]",
-    "repo": "[GITHUB REPOSITORY LINK]",
+    "prototype": "https://askyourdata-nl2sql.streamlit.app",
+    "repo": "https://github.com/shubhyadav-create/AskYourData",
     "reel": "[REEL LINK - unlisted YouTube / Drive]",
 }
 

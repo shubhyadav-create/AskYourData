@@ -7,7 +7,7 @@ A chain of prompts on Google Gemini turns it into a **read-only SQLite query**, 
 explained in plain English. Unclear questions get a clarifying question; requests to change data, prompt-injection
 attempts and questions about data that is not stored are refused.
 
-- **Prototype:** [PROTOTYPE LINK]
+- **Prototype:** https://askyourdata-nl2sql.streamlit.app
 - **Model:** `gemini-3.1-flash-lite` (Gemini API, free tier)
 - **Data:** `test-data/shopsense.db` — a made-up store (125 customers, 22 products, 900 orders in 2025). No real personal data.
 
